@@ -1,0 +1,8 @@
+interface:
+  display_name: "Knowledge HTML Curator"
+  short_description: "Curate sources into styled HTML knowledge pages"
+  brand_color: "#176B87"
+  default_prompt: "Use $knowledge-html-curator-hermes to summarize this source into a local HTML knowledge base; ask for or use the configured knowledge root if no path is provided."
+
+policy:
+  allow_implicit_invocation: true

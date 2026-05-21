@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{TITLE}}</title>
+    <link rel="stylesheet" href="../assets/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav" aria-label="主导航">
+        <a class="brand" href="../index.html" aria-label="返回知识管理首页">
+          <span class="brand-mark">PK</span>
+          <span>个人知识管理站</span>
+        </a>
+        <div class="nav-links">
+          <a href="../index.html#knowledge">知识索引</a>
+          <a href="#framework">关键框架</a>
+          <a href="#path">落地路径</a>
+          <a href="#sources">来源</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <h1>{{TITLE}}</h1>
+            <p>{{HERO_SUMMARY}}</p>
+          </div>
+          <aside class="hero-panel" aria-label="知识点摘要">
+            <strong>一句话总结</strong>
+            <p>{{ONE_LINE_TAKEAWAY}}</p>
+          </aside>
+        </div>
+      </section>
+
+      <div class="shell">
+        <aside class="toc" aria-label="页面目录">
+          <p class="toc-title">目录</p>
+          <a href="#positioning">核心定位</a>
+          <a href="#framework">关键框架</a>
+          <a href="#path">落地路径</a>
+          <a href="#scenarios">适用场景</a>
+          <a href="#risks">风险提醒</a>
+          <a href="#merge">合并记录</a>
+          <a href="#sources">来源</a>
+        </aside>
+
+        <div class="content">
+          <section class="section" id="positioning">
+            <p class="section-label">Positioning</p>
+            <h2>一、核心定位</h2>
+            <p>{{POSITIONING}}</p>
+          </section>
+
+          <section class="section" id="framework">
+            <p class="section-label">Framework</p>
+            <h2>二、关键框架</h2>
+            <div class="logic-grid">
+              {{FRAMEWORK_CARDS}}
+            </div>
+          </section>
+
+          <section class="section" id="path">
+            <p class="section-label">Implementation</p>
+            <h2>三、落地路径</h2>
+            <div class="detail-list">
+              {{IMPLEMENTATION_ITEMS}}
+            </div>
+          </section>
+
+          <section class="section" id="scenarios">
+            <p class="section-label">Scenarios</p>
+            <h2>四、适用场景</h2>
+            <div class="summary-row">
+              {{SCENARIO_CARDS}}
+            </div>
+          </section>
+
+          <section class="section" id="risks">
+            <p class="section-label">Risks</p>
+            <h2>五、风险提醒</h2>
+            <ul>
+              {{RISK_ITEMS}}
+            </ul>
+          </section>
+
+          <section class="section" id="merge">
+            <p class="section-label">Knowledge Merge</p>
+            <h2>六、合并记录</h2>
+            <p>{{MERGE_NOTE}}</p>
+          </section>
+
+          <section class="section" id="sources">
+            <p class="section-label">Sources</p>
+            <h2>七、来源</h2>
+            <ul>
+              {{SOURCE_ITEMS}}
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <a href="../index.html">返回知识管理首页</a>
+      </div>
+    </footer>
+  </body>
+</html>
