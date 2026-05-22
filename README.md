@@ -102,6 +102,16 @@ To intentionally exclude a page from the index, add this in the page `<head>`:
 <meta name="kb-index" content="excluded" />
 ```
 
+## Avoid Writing Into The Skill Folder
+
+Generated pages should never be saved into this repository's `assets/` folder. That folder contains only reusable skill assets.
+
+Before writing a page, Hermes can resolve safe output paths with:
+
+```bash
+node scripts/resolve_kb_paths.js "/path/to/knowledge-base" "my-page-slug" --skill-dir "$(pwd)"
+```
+
 ## Skill Files
 
 - `SKILL.md` - Hermes skill instructions
@@ -110,4 +120,5 @@ To intentionally exclude a page from the index, add this in the page `<head>`:
 - `references/ai-knowledge-rules.md` - AI/Agent/MCP/Skill knowledge curation rules
 - `assets/page-template.html` - reusable page skeleton
 - `scripts/init_kb.js` - knowledge base initializer
+- `scripts/resolve_kb_paths.js` - output path resolver and guard
 - `scripts/validate_kb.js` - knowledge base validator

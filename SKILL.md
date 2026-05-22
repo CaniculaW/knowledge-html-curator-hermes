@@ -65,6 +65,30 @@ Expected knowledge base structure:
 
 If the target folder does not exist, ask before creating it. If it exists but lacks the expected files, offer to initialize a minimal static HTML knowledge base using the page/index schema in this skill.
 
+## Output Path Safety
+
+The skill directory is read-only source material. Never write generated knowledge pages, source summaries, or index data into this skill's `assets/`, `references/`, `scripts/`, or root folder.
+
+Before creating a new page, resolve the final paths:
+
+```text
+node <skill-dir>/scripts/resolve_kb_paths.js "<knowledge-root>" "<page-slug>" --skill-dir "<skill-dir>"
+```
+
+The generated page path must be:
+
+```text
+<knowledge-root>/knowledge/<page-slug>.html
+```
+
+The index path must be:
+
+```text
+<knowledge-root>/assets/knowledge-data.js
+```
+
+If `resolve_kb_paths.js` reports that the knowledge root is inside the skill directory, stop and ask the user for the correct knowledge root. Do not use `assets/page-template.html` as an output destination; it is only a template.
+
 ## First-Run Setup Behavior
 
 When a user has no knowledge base yet, help them create one instead of failing.
@@ -110,6 +134,7 @@ The script is cross-platform and accepts macOS/Linux, Windows, and WSL-style pat
    - Prefer an explicit user-provided path.
    - Use `knowledge_html_curator.default_root` if Hermes injected it and it is not empty.
    - If missing, ask for a folder path before writing files.
+   - Reject roots that point inside this skill directory, including its `assets/` folder.
    - If the user asks to initialize a new knowledge base, run `scripts/init_kb.js` from this skill or create equivalent starter files manually.
 
 2. Inspect the knowledge base.
@@ -130,6 +155,9 @@ The script is cross-platform and accepts macOS/Linux, Windows, and WSL-style pat
    - When merging, update the existing page and index instead of creating duplicate cards.
 
 5. Write a working-note HTML page.
+   - First run `scripts/resolve_kb_paths.js` to confirm the output path is under `<knowledge-root>/knowledge/`.
+   - Write generated pages only to `<knowledge-root>/knowledge/<slug>.html`.
+   - Treat all files inside the skill directory as read-only templates/references.
    - Use Chinese by default.
    - Follow the local page style: hero, summary panel, sticky TOC, sections, cards, sources.
    - Keep it practical: positioning, framework, path, use cases, risks, checklist, source notes.
@@ -165,4 +193,5 @@ The script is cross-platform and accepts macOS/Linux, Windows, and WSL-style pat
 - AI/agent/tool-stack writing rules: `references/ai-knowledge-rules.md`
 - Reusable HTML skeleton: `assets/page-template.html`
 - New knowledge base initializer: `scripts/init_kb.js`
+- Output path resolver/guard: `scripts/resolve_kb_paths.js`
 - Link/index validator: `scripts/validate_kb.js`

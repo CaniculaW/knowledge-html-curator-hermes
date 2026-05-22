@@ -64,3 +64,29 @@ node <skill-dir>/scripts/init_kb.js "<knowledge-root>" --title "个人知识库"
 ```
 
 The initializer must not overwrite existing files unless the user explicitly asks for replacement. It creates missing directories and starter files only.
+
+## Output Path Safety
+
+Generated knowledge pages must be written to:
+
+```text
+<knowledge-root>/knowledge/<slug>.html
+```
+
+Index data must be updated at:
+
+```text
+<knowledge-root>/assets/knowledge-data.js
+```
+
+Never write generated pages into the skill directory, including:
+
+- `<skill-dir>/assets/`
+- `<skill-dir>/references/`
+- `<skill-dir>/scripts/`
+
+Use the path resolver before writing:
+
+```text
+node <skill-dir>/scripts/resolve_kb_paths.js "<knowledge-root>" "<slug>" --skill-dir "<skill-dir>"
+```
