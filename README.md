@@ -49,18 +49,32 @@ On platforms that do not support hyphens in slash commands, use underscores:
 
 ## Configure Default Knowledge Root
 
-In `~/.hermes/config.yaml`:
+Recommended command:
+
+```bash
+hermes config set skills.config.knowledge_html_curator.default_root /path/to/knowledge-base
+```
+
+In `~/.hermes/config.yaml`, Hermes stores skill settings under `skills.config`:
 
 ```yaml
-knowledge_html_curator:
-  default_root: "/path/to/knowledge-base"
+skills:
+  config:
+    knowledge_html_curator:
+      default_root: "/path/to/knowledge-base"
 ```
 
 Windows example:
 
+```powershell
+hermes config set skills.config.knowledge_html_curator.default_root "C:\Users\Alice\Documents\KnowledgeBase"
+```
+
 ```yaml
-knowledge_html_curator:
-  default_root: "C:\\Users\\Alice\\Documents\\KnowledgeBase"
+skills:
+  config:
+    knowledge_html_curator:
+      default_root: "C:\\Users\\Alice\\Documents\\KnowledgeBase"
 ```
 
 ## Initialize A New Knowledge Base

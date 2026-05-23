@@ -36,7 +36,7 @@ Use this object shape:
 The skill should not assume a fixed operating system or path. Resolve the knowledge root from:
 
 1. Explicit user path.
-2. `knowledge_html_curator.default_root` from Hermes config.
+2. Hermes-injected `knowledge_html_curator.default_root` skill config. In `config.yaml`, this is stored at `skills.config.knowledge_html_curator.default_root`.
 3. Current working directory only when it already contains the expected structure.
 
 If no root is available, ask the user for a folder path. Examples:

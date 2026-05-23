@@ -44,7 +44,7 @@ Never assume the user is on macOS and never require a hardcoded path.
 Resolve the target knowledge base root in this order:
 
 1. Explicit path in the user's message, such as `Knowledge root: ...`, `知识库路径：...`, or `保存到：...`.
-2. Hermes config value `knowledge_html_curator.default_root`, if provided.
+2. Hermes-injected skill config value `knowledge_html_curator.default_root`, if provided. In `config.yaml`, this is stored at `skills.config.knowledge_html_curator.default_root`.
 3. Current working directory, but only if it already looks like a knowledge base.
 4. If no valid target is found, ask the user for a folder path and offer to initialize one.
 
@@ -132,7 +132,7 @@ The script is cross-platform and accepts macOS/Linux, Windows, and WSL-style pat
 
 1. Resolve or set the knowledge base root.
    - Prefer an explicit user-provided path.
-   - Use `knowledge_html_curator.default_root` if Hermes injected it and it is not empty.
+   - Use `knowledge_html_curator.default_root` if Hermes injected it and it is not empty. The persistent config path is `skills.config.knowledge_html_curator.default_root`.
    - If missing, ask for a folder path before writing files.
    - Reject roots that point inside this skill directory, including its `assets/` folder.
    - If the user asks to initialize a new knowledge base, run `scripts/init_kb.js` from this skill or create equivalent starter files manually.
